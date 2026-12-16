@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS hypertree index exact decomposition: tree/leaf/low-bits bijection for treeOfIndex and leafOfIndex at every layer",
+  "claim": "For the pinned leanSPHINCS hypertree addressing (Sphincs.treeOfIndex / Sphincs.leafOfIndex, LeanVM@b813e679 via EthLib@7e6e4b91 EthLib.Cryptography.Proofs.HashSignatures), every layer l and index idx<2^26 split exactly as idx=((tree*2^h+leaf)*2^beta)+low where beta=bitsBelowLayer l, h=layerHeight l, tree=treeOfIndex l idx, leaf=leafOfIndex l idx and low=idx mod 2^beta; moreover tree<2^(26-(beta+h)), leaf<2^h, low<2^beta, and every triple (t,e,low) in those ranges arises from a unique index with treeOfIndex=t, leafOfIndex=e and low bits=low. The root statement is stated directly over the pinned upstream declarations, with no candidate-defined definitions.",
+  "novelty": "Hypertree addressing is usually used inside correctness or digest-parsing arguments; the standalone exact specification of the two pinned index functions as a tree/leaf/low-bits bijection at every layer, with sharp ranges tree<2^(26-(beta+h)) and unique reconstruction, was not found in the three-way dedup. It pins down exactly which one-time key K_l(idx)=(l,tree,leaf) an index names and that no two indices share a triple.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1518 (closed, pinned Rust leanSPHINCS H_msg parse)",
+      "relationship": "That work parses the message digest into FORS leaves and the 26-bit index. Here the object is the hypertree index functions treeOfIndex/leafOfIndex themselves: exact decomposition, sharp tree range and unique reconstruction at every layer; no digest parsing is claimed."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited slug hypertree-odometer-carry-law",
+      "relationship": "Odometer/carry laws describe how hypertree indices advance. This is the static addressing bijection for a single index at a fixed layer, with the low-bits remainder made explicit; no carry or successor law is claimed."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited slug fips205-hypertree-index-mask-omission",
+      "relationship": "Mask-omission results concern FIPS 205 index masking defects. Here the pinned leanSPHINCS definitions (heights 8/8/10, beta=8l) are characterized exactly as written, including the top layer where beta+h=26 and the tree range collapses to one tree."
+    }
+  ],
+  "research_direction": "post-quantum hash-based signatures: leanSPHINCS hypertree addressing, exact index decomposition and reconstruction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanSPHINCS statement: treeOfIndex, leafOfIndex, bitsBelowLayer, layerHeight",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned LeanVM@b813e679 definitions of the hypertree index functions; the exact decomposition/bijection characterization is formalized here in Lean.",
+        "priority_evidence": "Upstream definitions are pinned and claimed only as the object characterized; no priority for leanSPHINCS itself is claimed."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/HashSignatures.lean",
+        "title": "EthLib HashSignatures re-export of leanXMSS/leanSPHINCS statements",
+        "authors": [
+          "ethereum contributors"
+        ],
+        "relationship": "Pinned EthLib@7e6e4b91 import path used by the submission to reach the Sphincs namespace.",
+        "priority_evidence": "Import path only; no EthLib theorem is claimed."
+      }
+    ],
+    "discovery_basis": "Three-way dedup 2026-12-16: (1) research tree 66fdc88a, 1570 paths, 781 submission slugs; treeofindex/leafofindex/index-split/index-decomposition/tree-leaf slug hits=0, bricks hits=0. (2) GitHub issue search: treeOfIndex 3 hits (PR #1518 H_msg parse, correctness #435/#436), leafOfIndex 2 hits, no standalone decomposition title. (3) PR titles paginated 2387 (486 open, 874 merged) in the same audit; closest items disclosed in prior_art. Code search returned 403 and was backed off, not retried."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-hypertree-index-decomposition-exact.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-hypertree-index-decomposition-exact.json --lean with the pinned Policy v7 tools; locally the same source checks under Lean 4.36.0 with axioms only propext, Classical.choice, Quot.sound, canonical rendered statement 10497 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCe7b1e13069F6Fab7a16719e7905b72b15f8115E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Ran three-way dedup; selected the pinned leanSPHINCS hypertree index functions; wrote the exact decomposition/unique-reconstruction formalization directly over upstream declarations; verified locally (Lean exit 0, axioms trio, canonical statement measured 10497 bytes); prepared this record."
+  },
+  "limitations": "This characterizes the addressing arithmetic of treeOfIndex/leafOfIndex only; it does not prove signature correctness, unforgeability, or that distinct indices give distinct one-time keys under key generation. The tree range 2^(26-(beta+h)) is sharp as a range, and reconstruction is unique for the triple (tree,leaf,low); hash-function security is not modeled."
+}
